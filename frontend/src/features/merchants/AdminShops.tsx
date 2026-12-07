@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import {ArrowLeft,ChevronLeft,ChevronRight,FileText,LogOut,Store} from 'lucide-react';
 import {authApi,type User} from '../auth/authApi';
 import {assetUrl,labels,merchantApi,type Shop,type Status} from './merchantApi';
+import {categories} from '../home/categories';
 import './Merchants.css';
 
 export default function AdminShops({user,onLogout}:{user:User;onLogout:()=>void}){
@@ -18,7 +19,7 @@ export default function AdminShops({user,onLogout}:{user:User;onLogout:()=>void}
   const [refresh,setRefresh]=useState(0);
   useEffect(()=>{
     let active=true;setLoading(true);setError('');
-    merchantApi.list(status,page).then(data=>{if(active){setShops(data.shops);setPages(data.pages);setTotal(data.total);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
+    merchantApi.list(status,page).then(data=>{if(active){setShops(data.shops);setPage(data.page);setPages(data.pages);setTotal(data.total);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
   },[status,page,refresh]);
   async function review(action:string){
@@ -43,7 +44,7 @@ export default function AdminShops({user,onLogout}:{user:User;onLogout:()=>void}
       {pages>1&&<div className="pagination"><button disabled={page<=1} aria-label="Précédent" onClick={()=>setPage(v=>v-1)}><ChevronLeft/></button><span>{page} / {pages}</span><button disabled={page>=pages} aria-label="Suivant" onClick={()=>setPage(v=>v+1)}><ChevronRight/></button></div>}
     </div>
     {selected&&<section className="merchant-card review-card" aria-label="Dossier sélectionné"><button className="text-action review-back" onClick={()=>setSelected(null)}><ArrowLeft size={17}/> Fermer</button><h2>{selected.name}</h2><span className={`status-chip status-${selected.status}`}>{labels[selected.status]}</span>
-      <dl><dt>Responsable</dt><dd>{selected.owner_name} · {selected.owner_phone}</dd><dt>Localisation</dt><dd>{selected.district}, {selected.city} {selected.address}</dd><dt>Horaires</dt><dd>{selected.hours||'Non renseignés'}</dd><dt>Catégories</dt><dd>{selected.categories.join(', ')}</dd><dt>Document</dt><dd>{selected.document_type.toUpperCase()||'Non renseigné'}</dd></dl>
+      <dl><dt>Responsable</dt><dd>{selected.owner_name} · {selected.owner_phone}</dd><dt>Localisation</dt><dd>{selected.district}, {selected.city} {selected.address}</dd><dt>Horaires</dt><dd>{selected.hours||'Non renseignés'}</dd><dt>Catégories</dt><dd>{selected.categories.map(id=>categories.find(c=>c.id===id)?.name||id).join(', ')}</dd><dt>Document</dt><dd>{selected.document_type.toUpperCase()||'Non renseigné'}</dd></dl>
       {selected.assets.includes('document')&&<a className="secondary-action" href={assetUrl(selected.id,'document')}><FileText size={19}/> Télécharger le justificatif</a>}
       {selected.assets.includes('photo')&&<img className="shop-photo" src={assetUrl(selected.id,'photo')} alt="Photo de la boutique"/>}
       {selected.review_note&&<p className="merchant-note">{selected.review_note}</p>}

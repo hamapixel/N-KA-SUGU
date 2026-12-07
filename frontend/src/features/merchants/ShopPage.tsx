@@ -13,9 +13,10 @@ export default function ShopPage(){
   const [message,setMessage]=useState('');
   const [dirty,setDirty]=useState(false);
   const [retry,setRetry]=useState(0);
+  const [loadFailed,setLoadFailed]=useState(false);
   useEffect(()=>{
-    let active=true;setLoading(true);setError('');
-    merchantApi.mine().then(value=>{if(active){setShop(value);if(value)setForm(value);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
+    let active=true;setLoading(true);setError('');setLoadFailed(false);
+    merchantApi.mine().then(value=>{if(active){setShop(value);if(value)setForm(value);}}).catch(e=>{if(active){setError(e.message);setLoadFailed(true);}}).finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
   },[retry]);
   const editable=!shop||shop.status==='draft'||shop.status==='rejected';
@@ -29,7 +30,7 @@ export default function ShopPage(){
   }
   function save(e:FormEvent){e.preventDefault();void run(()=>merchantApi.save({name:form.name,city:form.city,district:form.district,address:form.address,categories:form.categories,hours:form.hours,document_type:form.document_type}),'Boutique enregistrée.',true);}
   if(loading)return <main className="merchant-page" role="status">Chargement…</main>;
-  if(error&&!shop&&!editable)return <main className="merchant-page" role="alert">{error}</main>;
+  if(loadFailed)return <main className="merchant-page"><a className="account-back" href="/profil"><ArrowLeft size={19}/> Mon profil</a><p role="alert">{error}</p><button className="primary-action" onClick={()=>setRetry(v=>v+1)}>Réessayer</button></main>;
   return <main className="merchant-page">
     <a className="account-back" href="/profil"><ArrowLeft size={19}/> Mon profil</a>
     <div className="merchant-hero"><span className="merchant-icon"><Store size={30}/></span><div><h1>Ma boutique</h1><span>{shop?shop.name:'Créer ma boutique'}</span></div><span className={`status-chip status-${shop?.status||'draft'}`}>{labels[shop?.status||'draft']}</span></div>

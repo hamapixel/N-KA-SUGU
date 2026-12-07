@@ -4,6 +4,7 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
 from accounts.views import current_user, error, payload
+from accounts.models import User
 from .models import Shop, ShopAsset, ShopReview
 from .validation import shop_data, validated_asset, text
 
@@ -55,7 +56,7 @@ def save(request):
         return error(str(exc))
     with transaction.atomic():
         # Lock owner to serialize concurrent initial creation.
-        type(user).objects.select_for_update().get(pk=user.pk)
+        User.objects.select_for_update().get(pk=user.pk)
         shop = Shop.objects.select_for_update().filter(owner=user).first()
         if shop and shop.status not in EDITABLE:
             return error("Cette boutique est verrouillée.", 409)
