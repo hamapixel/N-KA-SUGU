@@ -11,6 +11,7 @@ export default function App() {
   const admin = path === '/administration';
   const profile = path === '/profil' || path === '/boutique';
   const shop = path === '/boutique';
+  const requests = path === '/demandes';
   function toggleTheme() {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
@@ -19,8 +20,8 @@ export default function App() {
   return (
     <div className="app" data-theme={theme}>
       <Header theme={theme} onToggleTheme={toggleTheme} admin={admin} />
-      {admin || profile ? <AccountScreen admin={admin} shop={shop} /> : <HomePage />}
-      {!admin && <BottomNav profile={profile} />}
+      {admin || profile || requests ? <AccountScreen admin={admin} shop={shop} requests={requests} /> : <HomePage />}
+      {!admin && <BottomNav profile={profile} requests={requests} />}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import {useEffect,useState,type FormEvent} from 'react';
 import {ArrowLeft,CheckCircle2,FileText,Image,Store,Upload} from 'lucide-react';
 import {categories} from '../home/categories';
 import {assetUrl,blankShop,labels,merchantApi,type AssetKind,type Shop,type ShopFields} from './merchantApi';
+import ShopWorkspace from './ShopWorkspace';
 import './Merchants.css';
 
 export default function ShopPage(){
@@ -31,6 +32,7 @@ export default function ShopPage(){
   function save(e:FormEvent){e.preventDefault();void run(()=>merchantApi.save({name:form.name,city:form.city,district:form.district,address:form.address,categories:form.categories,hours:form.hours,document_type:form.document_type}),'Boutique enregistrée.',true);}
   if(loading)return <main className="merchant-page" role="status">Chargement…</main>;
   if(loadFailed)return <main className="merchant-page"><a className="account-back" href="/profil"><ArrowLeft size={19}/> Mon profil</a><p role="alert">{error}</p><button className="primary-action" onClick={()=>setRetry(v=>v+1)}>Réessayer</button></main>;
+  if(shop&&!editable)return <ShopWorkspace shop={shop}/>;
   return <main className="merchant-page">
     <a className="account-back" href="/profil"><ArrowLeft size={19}/> Mon profil</a>
     <div className="merchant-hero"><span className="merchant-icon"><Store size={30}/></span><div><h1>Ma boutique</h1><span>{shop?shop.name:'Créer ma boutique'}</span></div><span className={`status-chip status-${shop?.status||'draft'}`}>{labels[shop?.status||'draft']}</span></div>

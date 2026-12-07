@@ -4,8 +4,9 @@ import AuthPage from './AuthPage';
 import ProfilePage from './ProfilePage';
 import ShopPage from '../merchants/ShopPage';
 import AdminShops from '../merchants/AdminShops';
+import RequestsPage from '../requests/RequestsPage';
 
-export default function AccountScreen({ admin = false, shop = false }: { admin?: boolean; shop?: boolean }) {
+export default function AccountScreen({ admin = false, shop = false, requests = false }: { admin?: boolean; shop?: boolean; requests?: boolean }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -21,6 +22,7 @@ export default function AccountScreen({ admin = false, shop = false }: { admin?:
   if (loading) return <main className="account-page account-loading" role="status">Chargement…</main>;
   if (error) return <main className="account-page account-loading"><p role="alert">{error}</p><button className="primary-action" onClick={() => setRetry(value => value + 1)}>Réessayer</button></main>;
   if (user && admin) return <AdminShops user={user} onLogout={() => setUser(null)} />;
+  if (user && requests) return <RequestsPage key={user.id} user={user} />;
   if (user && shop && user.role === 'merchant') return <ShopPage />;
   return user ? <ProfilePage key={user.id} user={user} onUser={setUser} onLogout={() => setUser(null)} /> : <AuthPage admin={admin} onAuthenticated={setUser} />;
 }
