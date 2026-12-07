@@ -1,0 +1,8 @@
+*{box-sizing:border-box}
+html,body,#root{min-height:100%;margin:0}
+body{font-family:'Noto Sans',system-ui,sans-serif}
+button,input{font:inherit}
+.app{min-height:100dvh;background:var(--bg);color:var(--text);display:flex;flex-direction:column;gap:0}
+.app .home{flex:1;align-content:start}
+:focus-visible{outline:3px solid #d98e18;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

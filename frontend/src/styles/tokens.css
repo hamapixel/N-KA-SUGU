@@ -1,0 +1,2 @@
+.app{--content-width:1000px;--page-gutter:clamp(12px,3vw,28px);--brand:#075840;--accent:#087b53;--gold:#f5cb69;--bg:#f4f8f5;--surface:#fff;--text:#162b23;--muted:#4c6559;--line:#dbe7df;--soft:#e8f4ed;color-scheme:light}
+.app[data-theme=dark]{--brand:#075840;--accent:#76e5ad;--bg:#101c17;--surface:#192a22;--text:#f0f7f2;--muted:#b8cfc1;--line:#354b40;--soft:#233d30;color-scheme:dark}

@@ -1,0 +1,14 @@
+# Secrets and generated files
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+db.sqlite3
+media/
+node_modules/
+dist/
+coverage/
+.vite/
+*.log
