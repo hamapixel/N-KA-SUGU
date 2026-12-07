@@ -34,6 +34,7 @@ export default function ShopPage(){
   return <main className="merchant-page">
     <a className="account-back" href="/profil"><ArrowLeft size={19}/> Mon profil</a>
     <div className="merchant-hero"><span className="merchant-icon"><Store size={30}/></span><div><h1>Ma boutique</h1><span>{shop?shop.name:'Créer ma boutique'}</span></div><span className={`status-chip status-${shop?.status||'draft'}`}>{labels[shop?.status||'draft']}</span></div>
+    {shop?.status==='approved'&&<a className="primary-action" style={{textDecoration:'none'}} href="/demandes">Voir les demandes reçues</a>}
     {shop?.review_note&&<p className="merchant-note" role="status">{shop.review_note}</p>}
     {error&&<p className="account-error" role="alert">{error}</p>}
     {message&&<p className="account-success" role="status">{message}</p>}
