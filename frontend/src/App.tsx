@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Header from './components/layout/Header';
+import BottomNav from './components/layout/BottomNav';
 import HomePage from './features/home/HomePage';
 import { initialTheme, type Theme } from './lib/theme';
 
@@ -14,6 +15,7 @@ export default function App() {
     <div className="app" data-theme={theme}>
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <HomePage />
+      <BottomNav />
     </div>
   );
 }
