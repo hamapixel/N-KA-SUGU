@@ -29,6 +29,7 @@ export default function ProfilePage({ user, onUser, onLogout }: { user: User; on
         <h1 id="profile-title">{user.role === 'admin' ? 'Administration' : 'Mon profil'}</h1>
         <span className="role-chip">{user.role === 'admin' ? 'Superadmin' : user.role === 'merchant' ? 'Commerçant' : 'Client'}</span>
         {user.role !== 'admin' ? <>
+          {user.role === 'merchant' && <a className="primary-action" style={{textDecoration:'none'}} href="/boutique"><Store size={20}/> Ma boutique</a>}
           <form className="account-form" onSubmit={save}>
             <label className="field">Nom complet<input className="auth-input" value={name} onChange={e => setName(e.target.value)} minLength={2} maxLength={100} required /></label>
             <label className="field">Téléphone<input className="auth-input" value={user.phone} readOnly /></label>

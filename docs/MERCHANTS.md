@@ -1,0 +1,7 @@
+# P03
+One shop per merchant account. Create a draft, select categories, save the location and opening hours, add a PDF administrative document, optionally a logo and a photo, then submit. Only a Superadmin with a current TOTP session may review. Drafts and rejected shops are editable; other states are locked. Approval, rejection, suspension, reactivation and reopening are logged.
+Files are stored privately in PostgreSQL (2 MiB maximum per upload); images are decoded, resized and re-encoded as JPEG; PDFs are downloaded as attachments, never embedded. PDF signature checks are not malware scanning or proof of authenticity. Before public use, implement antivirus/quarantine, retention and deletion rules, production upload limits, verified phone ownership, backups and HTTPS. Administrative approval concerns the submitted dossier, not verified identity. No merchant can receive commercial requests until the appropriate later phase.
+Location is entered manually; GPS and maps are not implemented. The owner can add one logo, one photo and one document. Multiple branches and staff are out of scope.
+## Admin TOTP rotation
+Run in a private terminal: docker compose exec backend python manage.py rotate_admin_totp
+Enter the existing superadmin phone number; replace the secret in your authenticator. The existing password and account are preserved, previous MFA sessions rejected. Never share the generated secret. All admin sessions from P02 require a fresh login after migration to P03.

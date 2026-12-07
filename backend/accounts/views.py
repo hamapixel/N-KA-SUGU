@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 from .identity import normalize_phone, clean_name
 from .limits import allow_attempt
 from .mfa import verify_admin_totp
+from .admin_session import mfa_version, valid_admin_session
 from .models import User
 
 
@@ -52,7 +53,7 @@ def current_user(request, admin=False):
     if not user.is_authenticated or not user.is_active:
         return None
     if admin:
-        return user if user.is_superuser and request.session.get("admin_mfa") is True else None
+        return user if valid_admin_session(request, user) else None
     return user if not user.is_staff and not user.is_superuser else None
 
 
@@ -117,6 +118,7 @@ def sign_in(request, admin):
     login(request, user)
     if admin:
         request.session["admin_mfa"] = True
+        request.session["admin_mfa_version"] = mfa_version(user)
         request.session.set_expiry(3600)
     return JsonResponse({"user": profile(user)})
 
