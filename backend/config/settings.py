@@ -12,7 +12,7 @@ if "*" in ALLOWED_HOSTS:
     raise ImproperlyConfigured("Wildcard hosts are forbidden.")
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes",
-    "django.contrib.sessions", "rest_framework", "accounts", "core", "merchants", "market_requests",
+    "django.contrib.sessions", "rest_framework", "accounts", "core", "merchants", "market_requests", "offers",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
